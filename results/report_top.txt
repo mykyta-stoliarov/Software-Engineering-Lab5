@@ -1,0 +1,8 @@
+       reader_email        | returned_loans 
+---------------------------+----------------
+ reader5993@library.test   |             12
+ reader288152@library.test |             11
+ reader128462@library.test |             10
+ reader93554@library.test  |             10
+ reader143187@library.test |             10
+ reader14917@library.test  |             10

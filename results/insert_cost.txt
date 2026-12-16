@@ -1,0 +1,11 @@
+INSERT of 200 000 rows inside BEGIN ... ROLLBACK (sql/05_insert_cost.sql), PostgreSQL 16, \timing
+
+Without idx_loans_status_reader_created (only the primary key):
+Time: 293.816 ms
+Time: 293.676 ms
+Time: 312.601 ms
+
+With idx_loans_status_reader_created (309 MB):
+Time: 1847.940 ms (00:01.848)
+Time: 1819.226 ms (00:01.819)
+Time: 2713.419 ms (00:02.713)

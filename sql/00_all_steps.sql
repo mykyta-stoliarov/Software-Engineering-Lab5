@@ -1,0 +1,8 @@
+-- Order of execution (psql):
+--   \i sql/01_seed_loans.sql         -- 5 000 000 rows, ANALYZE
+--   VACUUM ANALYZE loans;
+--   \i sql/03_explain.sql            -- BEFORE  -> results/explain_before.txt
+--   \i sql/04_create_index.sql       -- CREATE INDEX + VACUUM ANALYZE
+--   \i sql/03_explain.sql            -- AFTER   -> results/explain_after.txt
+--   \i sql/05_insert_cost.sql        -- INSERT cost, without / with the index
+--   python isolation_demo.py         -- task 4 -> results/isolation_demo_output.txt

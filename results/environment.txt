@@ -1,0 +1,9 @@
+PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+shared_buffers = 128MB, work_mem = 4MB, max_parallel_workers_per_gather = 2 (defaults, same as Docker postgres:16)
+2 CPU cores, 7 GB RAM; the table fits in the OS page cache, so timings are "warm" runs
+Every timing = median of 5 consecutive EXPLAIN (ANALYZE, BUFFERS) runs
+
+loans: 5 000 000 rows, 52 874 pages x 8 kB = 413 MB
+status: issued / returned / overdue / lost, 25 % each
+rows with status = 'returned' AND created_at >= '2026-01-01': 597 003 (11.9 %)
+distinct readers: 300 001; readers in the result before LIMIT: 259 025

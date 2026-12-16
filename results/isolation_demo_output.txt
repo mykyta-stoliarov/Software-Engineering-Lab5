@@ -1,0 +1,33 @@
+Loan id = 4
+
+=== Librarian transaction: READ COMMITTED ===
+T1 librarian  SELECT #1 -> status = issued
+T2 kiosk      UPDATE status = 'returned'; COMMIT
+T1 librarian  SELECT #2 -> status = returned  (DIFFERENT -> non-repeatable read)
+T1 librarian  UPDATE status = 'overdue'; COMMIT -> OK (kiosk's 'returned' is silently overwritten)
+
+=== Librarian transaction: REPEATABLE READ ===
+T1 librarian  SELECT #1 -> status = issued
+T2 kiosk      UPDATE status = 'returned'; COMMIT
+T1 librarian  SELECT #2 -> status = issued  (same value)
+T1 librarian  UPDATE -> ERROR 40001: ERROR:  could not serialize access due to concurrent update
+              -> the application must ROLLBACK and RETRY the transaction
+
+=== Librarian transaction: SERIALIZABLE ===
+T1 librarian  SELECT #1 -> status = issued
+T2 kiosk      UPDATE status = 'returned'; COMMIT
+T1 librarian  SELECT #2 -> status = issued  (same value)
+T1 librarian  UPDATE -> ERROR 40001: ERROR:  could not serialize access due to concurrent update
+              -> the application must ROLLBACK and RETRY the transaction
+
+=== Write skew, both librarians in REPEATABLE READ ===
+A and B: issued books of the reader = 0, 0 -> both decide the rule allows one more
+A: INSERT book 101; COMMIT -> OK
+B: INSERT book 202; COMMIT -> OK  (rule broken: the reader now has 2 books)
+
+=== Write skew, both librarians in SERIALIZABLE ===
+A and B: issued books of the reader = 0, 0 -> both decide the rule allows one more
+A: INSERT book 101; COMMIT -> OK
+B: COMMIT -> ERROR 40001: ERROR:  could not serialize access due to read/write dependencies among transactions
+   -> no row was shared, yet the application must still RETRY
+

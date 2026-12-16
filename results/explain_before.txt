@@ -1,0 +1,38 @@
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=186452.63..186452.68 rows=20 width=33) (actual time=591.418..598.157 rows=20 loops=1)
+   Buffers: shared hit=13563 read=39388, temp read=2171 written=2179
+   ->  Sort  (cost=186452.63..187077.71 rows=250029 width=33) (actual time=586.334..593.071 rows=20 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 26kB
+         Buffers: shared hit=13563 read=39388, temp read=2171 written=2179
+         ->  Finalize GroupAggregate  (cost=113263.85..179799.45 rows=250029 width=33) (actual time=340.720..568.723 rows=259025 loops=1)
+               Group Key: reader_email
+               Buffers: shared hit=13560 read=39388, temp read=2171 written=2179
+               ->  Gather Merge  (cost=113263.85..174820.53 rows=495726 width=33) (actual time=340.704..514.024 rows=429875 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=13560 read=39388, temp read=2171 written=2179
+                     ->  Partial GroupAggregate  (cost=112263.83..116601.43 rows=247863 width=33) (actual time=315.447..377.451 rows=143292 loops=3)
+                           Group Key: reader_email
+                           Buffers: shared hit=13560 read=39388, temp read=2171 written=2179
+                           ->  Sort  (cost=112263.83..112883.48 rows=247863 width=25) (actual time=315.372..342.646 rows=199001 loops=3)
+                                 Sort Key: reader_email
+                                 Sort Method: external merge  Disk: 6912kB
+                                 Buffers: shared hit=13560 read=39388, temp read=2171 written=2179
+                                 Worker 0:  Sort Method: external merge  Disk: 3768kB
+                                 Worker 1:  Sort Method: external merge  Disk: 6688kB
+                                 ->  Parallel Seq Scan on loans  (cost=0.00..84123.81 rows=247863 width=25) (actual time=4.253..156.861 rows=199001 loops=3)
+                                       Filter: ((created_at >= '2026-01-01 00:00:00+02'::timestamp with time zone) AND (status = 'returned'::text))
+                                       Rows Removed by Filter: 1467666
+                                       Buffers: shared hit=13486 read=39388
+ Planning:
+   Buffers: shared hit=95
+ Planning Time: 0.350 ms
+ JIT:
+   Functions: 28
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 1.034 ms, Inlining 0.000 ms, Optimization 0.707 ms, Emission 17.229 ms, Total 18.971 ms
+ Execution Time: 611.542 ms
+(34 rows)
+
