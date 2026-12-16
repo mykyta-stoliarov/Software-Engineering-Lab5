@@ -14,7 +14,7 @@ from psycopg2.extensions import (ISOLATION_LEVEL_READ_COMMITTED,
                                  ISOLATION_LEVEL_REPEATABLE_READ,
                                  ISOLATION_LEVEL_SERIALIZABLE)
 
-DSN = os.environ.get("LIBRARY_DSN", "postgresql://flights:flights@localhost:5432/library")
+DSN = os.environ.get("LIBRARY_DSN", "postgresql://library:library@localhost:5432/library")
 
 LEVELS = [("READ COMMITTED", ISOLATION_LEVEL_READ_COMMITTED),
           ("REPEATABLE READ", ISOLATION_LEVEL_REPEATABLE_READ),

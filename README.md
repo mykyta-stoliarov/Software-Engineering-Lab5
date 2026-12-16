@@ -5,6 +5,14 @@
 **Виконав:** Столяров Микита Андрійович, група МФ-51
 **СУБД:** PostgreSQL 16.15, налаштування за замовчуванням (`shared_buffers = 128MB`, `work_mem = 4MB`)
 
+## Запуск
+
+```bash
+docker compose up -d                                   # PostgreSQL 16, користувач/пароль/база = library
+psql -h localhost -U library -d library -f sql/01_seed_loans.sql
+pip install -r requirements.txt && python isolation_demo.py
+```
+
 ## Файли
 
 | Файл | Що містить |
